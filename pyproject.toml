@@ -1,0 +1,77 @@
+[project]
+name = "multilingual-legal-rag-bench"
+version = "0.1.0"
+description = "Multilingual Legal RAG Benchmark (PL/EN/IT): what actually moves quality"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+# Lower bound only: the project pins 3.11 via .python-version (local + CI),
+# but Colab/Kaggle may run a newer Python and must still be able to install it.
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9",
+    "pyyaml>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0",
+    # [nodejs] ships Node.js as a PyPI wheel, so pyright needs no separate Node install
+    "pyright[nodejs]>=1.1.390",
+    "pytest>=8.3",
+    "ruff>=0.9",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Distribution name differs from the import name: code lives in src/aiact/
+module-name = "aiact"
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "SIM",      # simplify
+    "PTH",      # use pathlib
+    "RUF",      # ruff-specific
+    "N",        # naming
+    "PLW1514",  # open() without explicit encoding (preview rule, see below)
+]
+# PLW1514 is a preview rule. explicit-preview-rules enables ONLY the preview
+# rules listed by full code above, not every experimental rule.
+preview = true
+explicit-preview-rules = true
+# Write encoding="utf-8" consciously; no automatic fix.
+unfixable = ["PLW1514"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["aiact"]
+
+# ---------------------------------------------------------------- pyright
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+# EncodingWarning is only emitted when PYTHONWARNDEFAULTENCODING=1 (set in CI);
+# this turns it into a test failure.
+filterwarnings = ["error::EncodingWarning"]

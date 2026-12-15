@@ -1,0 +1,45 @@
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# --- Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Project data (see README: data/raw is rebuilt from data/SOURCES.md)
+data/raw/
+data/user_logs/
+cache/
+
+# --- Model files and local vector store
+models/
+*.bin
+*.pt
+*.safetensors
+*.gguf
+*.onnx
+qdrant_storage/
+
+# --- Notebooks checkpoints
+.ipynb_checkpoints/
+
+# --- OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

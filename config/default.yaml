@@ -1,0 +1,14 @@
+# Project-wide configuration. Every path, model name and seed lives here.
+# Paths are relative to the repository root; run all commands from the root.
+# Model names are added in the phase that first needs them (phase 3+).
+
+seed: 42
+
+languages: [en, pl, it]
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  testset: data/testset
+  cache: cache
+  results: results
