@@ -32,3 +32,4 @@ Each entry: date, decision, options considered, reason.
 | Encoding | explicit UTF-8 + `PYTHONUTF8=1` (user env) + ruff `PLW1514` + `EncodingWarning` as error in CI | subsets of these | Each layer catches a different failure mode |
 | Line endings | `.gitattributes`: `* text=auto eol=lf` | LF for data files only | Identical file hashes on Windows and Linux |
 | Scope | No cuts; dates move instead | testset EN+PL only before exams | Author's choice |
+| Editor config | `.vscode/settings.json` + `extensions.json` committed | user-level settings only | Editor saves files the way pre-commit expects; ruff on save |
