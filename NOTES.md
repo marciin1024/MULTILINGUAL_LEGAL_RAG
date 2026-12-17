@@ -33,3 +33,11 @@ Each entry: date, decision, options considered, reason.
 | Line endings | `.gitattributes`: `* text=auto eol=lf` | LF for data files only | Identical file hashes on Windows and Linux |
 | Scope | No cuts; dates move instead | testset EN+PL only before exams | Author's choice |
 | Editor config | `.vscode/settings.json` + `extensions.json` committed | user-level settings only | Editor saves files the way pre-commit expects; ruff on save |
+
+## Phase 1 — corpus (2026-12)
+
+| Area | Decision | Alternatives considered | Reason |
+|---|---|---|---|
+| Text version | Consolidated `02024R1689-20260727` is the corpus; OJ `32024R1689` downloaded and hashed, not parsed | OJ only; consolidated only | Current law incl. Digital Omnibus (Reg. 2026/1744) and corrigenda; OJ kept for temporal questions (stretch) |
+| Raw data in git | `data/raw/` committed byte-for-byte (`-text`); fixer hooks skip `data/` | download script only; Hugging Face hosting | EUR-Lex page bytes change over time; committed files keep hashes reproducible (revises phase 0 `.gitignore`) |
+| Processed data in git | `data/processed/*.jsonl` committed | regenerate only | Every parser change shows up as a reviewable diff |

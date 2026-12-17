@@ -18,8 +18,7 @@ dist/
 .coverage
 htmlcov/
 
-# --- Project data (see README: data/raw is rebuilt from data/SOURCES.md)
-data/raw/
+# --- Project data (data/raw and data/processed are committed: decisions F2, F3)
 data/user_logs/
 cache/
 

@@ -2,6 +2,10 @@
 # Keeps hashes of data files identical on Windows, CI and Docker.
 * text=auto eol=lf
 
+# Raw source files are stored byte-for-byte as downloaded: no line-ending
+# conversion, so their SHA-256 in data/SOURCES.md matches on every machine.
+data/raw/** -text
+
 # Binary files: never touch line endings
 *.png  binary
 *.jpg  binary

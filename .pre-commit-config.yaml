@@ -3,15 +3,28 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # Source code and docs: 500 KB limit.
       - id: check-added-large-files
         args: ["--maxkb=500"]
+        exclude: ^data/
+      # Data files (raw EUR-Lex HTML, processed JSONL) are committed on purpose
+      # (decisions F2/F3), so they get a higher limit.
+      - id: check-added-large-files
+        name: check for added large files (data/)
+        args: ["--maxkb=5000"]
+        files: ^data/
       - id: check-yaml
       - id: check-toml
+      # The fixers below must never touch data/: raw files are hashed as
+      # downloaded, processed files are hashed as generated.
       - id: end-of-file-fixer
+        exclude: ^data/
       - id: trailing-whitespace
         args: ["--markdown-linebreak-ext=md"]
+        exclude: ^data/
       - id: mixed-line-ending
         args: ["--fix=lf"]
+        exclude: ^data/
 
   # Ruff runs from the project environment (uv.lock), so pre-commit, CI and
   # the editor all use exactly the same ruff version.
